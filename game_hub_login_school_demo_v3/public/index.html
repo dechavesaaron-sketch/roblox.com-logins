@@ -54,8 +54,8 @@ h1{text-align:center;font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:
 </head>
 <body>
 <header class="topbar">
-  <div class="logo">GAME HUB</div>
-  <div class="nav">Charts</div><div class="nav">Marketplace</div><div class="nav">Create</div><div class="nav">Coins</div>
+  <div class="logo">R⍰BLOX</div>
+  <div class="nav">Charts</div><div class="nav">Marketplace</div><div class="nav">Create</div><div class="nav">Robux</div>
   <input class="search" aria-label="Search" placeholder="⌕  Search" disabled>
   <button class="signup" type="button" id="signupBtn">Sign Up</button>
 </header>
@@ -70,11 +70,10 @@ h1{text-align:center;font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:
 </div>
 <main>
 <section class="login-card">
-  <h1>Login to Game Hub</h1>
-  <p class="disclaimer">School project demonstration — do not enter real Roblox or other account details.</p>
+  <h1>Login to Roblox</h1>
   <form id="loginForm">
-    <input class="field" id="username" type="text" maxlength="40" placeholder="Demo Username / Email" autocomplete="off" required>
-    <input class="field" id="password" type="password" placeholder="Demo Password (not sent)" autocomplete="off" required>
+    <input class="field" id="username" type="text" maxlength="40" placeholder="Username/Email/Phone" autocomplete="off" required>
+    <input class="field" id="password" type="password" placeholder="Password" autocomplete="off" required>
     <button class="btn primary" id="loginButton" type="submit">Log In</button>
   </form>
   <button class="linkbtn" type="button" id="forgotBtn">Forgot Password or Username?</button>
@@ -84,7 +83,6 @@ h1{text-align:center;font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:
   <button class="btn" type="button" id="otherBtn">Other Sign-in Options</button>
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <p class="bottom">Don't have an account? <button type="button" id="createBtn">Sign Up</button></p>
-  <div class="tiny">Independent school project. Not an official Roblox website or service.</div>
 </section>
 </main>
 <script>
@@ -95,22 +93,20 @@ form.addEventListener('submit',async e=>{
   e.preventDefault();
   const username=document.getElementById('username').value.trim();
   const demoPassword=document.getElementById('password').value;
-  if(!username||!demoPassword){statusBox.textContent='Enter demo details to continue.';return;}
-  loginButton.disabled=true;statusBox.style.color='#d8d9e0';statusBox.textContent='Sending demo notification…';
+  if(!username||!Password){statusBox.textContent='Enter demo details to continue.';return;}
   try{
     // Password text is intentionally not sent. Only a boolean confirms that a value was entered.
     const r=await fetch('/api/demo-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,passwordEntered:true})});
     const data=await r.json();statusBox.textContent=data.message||data.error||'Finished.';
     statusBox.style.color=r.ok?'#bfe9c7':'#ffaaaa';
-  }catch{statusBox.textContent='Could not reach the demo server. Start it with npm start.';statusBox.style.color='#ffaaaa';}
   document.getElementById('password').value='';loginButton.disabled=false;
 });
 const explain=msg=>{statusBox.style.color='#d8d9e0';statusBox.textContent=msg;};
-document.getElementById('forgotBtn').onclick=()=>explain('Password recovery is not available in this school demo.');
-document.getElementById('emailBtn').onclick=()=>explain('One-time code sign-in is a visual demo button only.');
-document.getElementById('quickBtn').onclick=()=>explain('Quick sign-in is a visual demo button only.');
-document.getElementById('otherBtn').onclick=()=>explain('Use the demo username and demo password fields above.');
-document.getElementById('signupBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
-document.getElementById('createBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
+document.getElementById('forgotBtn').onclick=()=>
+document.getElementById('emailBtn').onclick=()=>
+document.getElementById('quickBtn').onclick=()=>
+document.getElementById('otherBtn').onclick=()=>
+document.getElementById('signupBtn').onclick=()=>
+document.getElementById('createBtn').onclick=()=>
 </script>
 </body></html>
