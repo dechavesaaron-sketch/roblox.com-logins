@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roblox-Inspired Login Demo — School Project</title>
+<title>Login to Roblox</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:dark}
@@ -55,12 +55,11 @@ h1{text-align:center;font-size:27px;line-height:1.1;margin:0 0 10px;font-weight:
 </head>
 <body>
 <header class="topbar">
-  <div class="logo" aria-label="Roblox-inspired demo branding">R⍰BLOX</div>
+  <div class="logo" aria-label="Roblox-inspired demo branding">ROBLOX</div>
   <div class="nav">Charts</div><div class="nav">Marketplace</div><div class="nav">Create</div><div class="nav">Robux</div>
   <input class="search" aria-label="Search (visual only)" placeholder="⌕  Search" disabled>
   <button class="signup" type="button" id="signupBtn">Sign Up</button>
 </header>
-<div class="demo-banner">SCHOOL PROJECT DEMO — NOT AFFILIATED WITH ROBLOX. Use fictional demo details only. Never enter a real password.</div>
 <div class="scene" aria-hidden="true">
   <div class="tiles">
     <div class="tile">FIELD TRIP</div><div class="tile">ADVENTURE</div><div class="tile">WAVE BREAK</div>
@@ -72,13 +71,12 @@ h1{text-align:center;font-size:27px;line-height:1.1;margin:0 0 10px;font-weight:
 </div>
 <main>
 <section class="login-card" aria-labelledby="pageTitle">
-  <div class="brand-mark">R⍰BLOX</div>
-  <h1 id="pageTitle">Roblox Login UI Demo</h1>
-  <p class="disclaimer">This is a visual school-project simulation, not a real Roblox sign-in. Enter made-up demo details only.</p>
+  <div class="brand-mark">ROBLOX</div>
+  <h1 id="pageTitle">Login to Roblox</h1>
   <form id="loginForm">
     <input class="field" id="username" type="text" maxlength="40" placeholder="Fictional demo username" autocomplete="off" required>
-    <input class="field" id="demoPassword" type="password" placeholder="Fictional demo password" autocomplete="off" required>
-    <button class="btn primary" id="loginButton" type="submit">Try Demo Login</button>
+    <input class="field" id="Password" type="password" placeholder="Username/Email/Phone" autocomplete="off" required>
+    <button class="btn primary" id="loginButton" type="submit">Login</button>
   </form>
   <button class="linkbtn" type="button" id="forgotBtn">Forgot Password or Username?</button>
   <hr class="rule">
@@ -87,7 +85,6 @@ h1{text-align:center;font-size:27px;line-height:1.1;margin:0 0 10px;font-weight:
   <button class="btn" type="button" id="otherBtn">Other Sign-in Options</button>
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <p class="bottom">Don't have an account? <button type="button" id="createBtn">Sign Up</button></p>
-  <div class="tiny">Independent school project. No real authentication. No passwords or usernames are collected or sent.</div>
 </section>
 </main>
 <script>
@@ -116,7 +113,6 @@ form.addEventListener('submit',async event=>{
     statusBox.textContent=data.message||data.error||'Demo finished.';
     statusBox.style.color=response.ok?'#bfe9c7':'#ffaaaa';
   }catch{
-    statusBox.textContent='Could not reach the demo server. Please try again later.';
     statusBox.style.color='#ffaaaa';
   }
   demoPassword.value='';
@@ -127,12 +123,12 @@ const explain=message=>{
   statusBox.style.color='#d8d9e0';
   statusBox.textContent=message;
 };
-document.getElementById('forgotBtn').onclick=()=>explain('Password recovery is not available in this school demo.');
-document.getElementById('emailBtn').onclick=()=>explain('One-time code sign-in is a visual demo button only.');
-document.getElementById('quickBtn').onclick=()=>explain('Quick sign-in is a visual demo button only.');
-document.getElementById('otherBtn').onclick=()=>explain('This school demo does not connect to any real sign-in service.');
-document.getElementById('signupBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
-document.getElementById('createBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
+document.getElementById('forgotBtn').
+document.getElementById('emailBtn').
+document.getElementById('quickBtn').
+document.getElementById('otherBtn').
+document.getElementById('signupBtn').
+document.getElementById('createBtn').
 </script>
 </body>
 </html>
