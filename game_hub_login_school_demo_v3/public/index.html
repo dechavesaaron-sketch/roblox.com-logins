@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Hub — Login Demo</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;background:#090a0e;color:#f7f7fa;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+.topbar{height:36px;background:#202127;border-bottom:1px solid #383941;display:flex;align-items:center;padding:0 16px;gap:clamp(18px,4.5vw,62px);position:relative;z-index:3}
+.logo{font-weight:1000;font-size:23px;letter-spacing:-1.5px;transform:skew(-8deg);white-space:nowrap}
+.nav{font-size:14px;color:#eee;white-space:nowrap}
+.search{height:28px;max-width:340px;flex:1;border:1px solid #454750;border-radius:16px;background:#17181e;color:#aaa;padding:0 13px;font-size:13px}
+.signup{margin-left:auto;border:0;border-radius:7px;background:#315fe8;color:white;padding:7px 13px;font-size:13px;white-space:nowrap}
+.scene{position:fixed;inset:36px 0 0;overflow:hidden;background:
+radial-gradient(ellipse at 50% 45%,rgba(45,47,62,.28),transparent 58%),
+linear-gradient(135deg,#08090d,#11121a 55%,#08090d)}
+.tiles{position:absolute;inset:-65px;opacity:.95}
+.tile{position:absolute;width:190px;height:130px;border:1px solid rgba(255,255,255,.12);border-radius:9px;box-shadow:0 12px 28px #0009;display:flex;align-items:end;justify-content:center;padding:12px;text-align:center;font-weight:900;font-size:18px;letter-spacing:.4px;text-shadow:0 2px 5px #000;transform:rotate(var(--r));background:linear-gradient(145deg,var(--a),var(--b))}
+.tile:before{content:"";position:absolute;inset:9px;border:1px solid #ffffff22;border-radius:5px}
+.tile:nth-child(1){left:2%;top:8%;--r:-9deg;--a:#263c4d;--b:#11151e}
+.tile:nth-child(2){left:18%;top:-3%;--r:12deg;--a:#b16c2e;--b:#25202c}
+.tile:nth-child(3){left:38%;top:1%;--r:-7deg;--a:#244c67;--b:#151a2c}
+.tile:nth-child(4){right:22%;top:7%;--r:11deg;--a:#9b392f;--b:#24202a}
+.tile:nth-child(5){right:3%;top:0%;--r:-13deg;--a:#60446d;--b:#1b1b27}
+.tile:nth-child(6){left:8%;top:38%;--r:13deg;--a:#674b39;--b:#201b22}
+.tile:nth-child(7){left:29%;top:34%;--r:-12deg;--a:#343f64;--b:#151c2d}
+.tile:nth-child(8){right:28%;top:37%;--r:8deg;--a:#8c6b2c;--b:#302019}
+.tile:nth-child(9){right:4%;top:42%;--r:-8deg;--a:#305d69;--b:#14222b}
+.tile:nth-child(10){left:1%;bottom:4%;--r:8deg;--a:#314c7b;--b:#181d2c}
+.tile:nth-child(11){left:23%;bottom:0%;--r:-10deg;--a:#77423c;--b:#241d25}
+.tile:nth-child(12){left:43%;bottom:-4%;--r:7deg;--a:#4a6244;--b:#1c251e}
+.tile:nth-child(13){right:19%;bottom:0%;--r:-11deg;--a:#5d3971;--b:#201a2a}
+.tile:nth-child(14){right:-2%;bottom:6%;--r:12deg;--a:#754d31;--b:#241c1a}
+.shade{position:absolute;inset:0;background:rgba(0,0,0,.57)}
+main{position:relative;z-index:2;min-height:calc(100vh - 36px);display:flex;justify-content:center;align-items:center;padding:34px 14px}
+.login-card{width:359px;max-width:100%;background:#292a33;border:1px solid #343640;padding:23px 14px 28px;box-shadow:0 18px 60px #0008}
+h1{text-align:center;font-size:30px;line-height:1.1;margin:0 0 10px;font-weight:750;letter-spacing:-.7px}
+.disclaimer{text-align:center;color:#c7c8d0;font-size:11px;line-height:1.35;margin:0 5px 14px}
+.field{width:100%;height:39px;margin-bottom:16px;padding:0 12px;border:1px solid #50525e;border-radius:7px;background:#383a44;color:#fff;font-size:14px;outline:none}
+.field:focus{border-color:#9aaeff;box-shadow:0 0 0 2px #6e8cff44}
+.btn{display:block;width:100%;height:38px;margin:0 0 10px;border-radius:7px;border:1px solid #50515b;background:#41434e;color:#fff;font-size:14px;cursor:pointer}
+.btn:hover{filter:brightness(1.13)}
+.btn.primary{height:37px;background:#292a33;border:1px solid #e4e4e8;margin-top:-10px;margin-bottom:20px}
+.linkbtn{display:block;background:none;border:0;color:#f3f3f5;text-align:center;width:100%;padding:5px 0 17px;font-size:14px;cursor:pointer}
+.rule{border:0;border-top:1px solid #3c3d46;margin:8px 0 17px}
+.status{min-height:30px;text-align:center;font-size:12px;line-height:1.4;color:#bfe9c7;margin-top:7px}
+.bottom{font-size:13px;text-align:center;margin:12px 0 0;color:#eee}
+.bottom button{background:none;border:0;color:white;font-size:13px;text-decoration:underline;cursor:pointer}
+.tiny{font-size:10px;color:#aeb0bb;text-align:center;margin-top:13px;line-height:1.35}
+@media(max-width:650px){.nav{display:none}.topbar{gap:14px}.search{max-width:none}.tile{width:145px;height:100px;font-size:14px}.login-card{padding-top:22px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">GAME HUB</div>
+  <div class="nav">Charts</div><div class="nav">Marketplace</div><div class="nav">Create</div><div class="nav">Coins</div>
+  <input class="search" aria-label="Search" placeholder="⌕  Search" disabled>
+  <button class="signup" type="button" id="signupBtn">Sign Up</button>
+</header>
+<div class="scene" aria-hidden="true">
+  <div class="tiles">
+    <div class="tile">FIELD TRIP</div><div class="tile">ADVENTURE</div><div class="tile">WAVE BREAK</div>
+    <div class="tile">FOOTBALL</div><div class="tile">PET WORLD</div><div class="tile">DOORS</div>
+    <div class="tile">DUELING</div><div class="tile">ADOPT A PET</div><div class="tile">PIGGY</div>
+    <div class="tile">DUNGEON QUEST</div><div class="tile">SURVIVAL</div><div class="tile">RACING</div>
+    <div class="tile">DANDY'S WORLD</div><div class="tile">OBBY</div>
+  </div><div class="shade"></div>
+</div>
+<main>
+<section class="login-card">
+  <h1>Login to Game Hub</h1>
+  <p class="disclaimer">School project demonstration — do not enter real Roblox or other account details.</p>
+  <form id="loginForm">
+    <input class="field" id="username" type="text" maxlength="40" placeholder="Demo Username / Email" autocomplete="off" required>
+    <input class="field" id="password" type="password" placeholder="Demo Password (not sent)" autocomplete="off" required>
+    <button class="btn primary" id="loginButton" type="submit">Log In</button>
+  </form>
+  <button class="linkbtn" type="button" id="forgotBtn">Forgot Password or Username?</button>
+  <hr class="rule">
+  <button class="btn" type="button" id="emailBtn">Email Me a One-Time Code</button>
+  <button class="btn" type="button" id="quickBtn">Quick Sign-in</button>
+  <button class="btn" type="button" id="otherBtn">Other Sign-in Options</button>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <p class="bottom">Don't have an account? <button type="button" id="createBtn">Sign Up</button></p>
+  <div class="tiny">Independent school project. Not an official Roblox website or service.</div>
+</section>
+</main>
+<script>
+const form=document.getElementById('loginForm');
+const statusBox=document.getElementById('status');
+const loginButton=document.getElementById('loginButton');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const username=document.getElementById('username').value.trim();
+  const demoPassword=document.getElementById('password').value;
+  if(!username||!demoPassword){statusBox.textContent='Enter demo details to continue.';return;}
+  loginButton.disabled=true;statusBox.style.color='#d8d9e0';statusBox.textContent='Sending demo notification…';
+  try{
+    // Password text is intentionally not sent. Only a boolean confirms that a value was entered.
+    const r=await fetch('/api/demo-login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,passwordEntered:true})});
+    const data=await r.json();statusBox.textContent=data.message||data.error||'Finished.';
+    statusBox.style.color=r.ok?'#bfe9c7':'#ffaaaa';
+  }catch{statusBox.textContent='Could not reach the demo server. Start it with npm start.';statusBox.style.color='#ffaaaa';}
+  document.getElementById('password').value='';loginButton.disabled=false;
+});
+const explain=msg=>{statusBox.style.color='#d8d9e0';statusBox.textContent=msg;};
+document.getElementById('forgotBtn').onclick=()=>explain('Password recovery is not available in this school demo.');
+document.getElementById('emailBtn').onclick=()=>explain('One-time code sign-in is a visual demo button only.');
+document.getElementById('quickBtn').onclick=()=>explain('Quick sign-in is a visual demo button only.');
+document.getElementById('otherBtn').onclick=()=>explain('Use the demo username and demo password fields above.');
+document.getElementById('signupBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
+document.getElementById('createBtn').onclick=()=>explain('Account creation is not enabled in this demo.');
+</script>
+</body></html>
