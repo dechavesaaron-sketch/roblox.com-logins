@@ -10,14 +10,13 @@ app.use(express.json({ limit: "10kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.post("/api/demo-login", async (req, res) => {
-  const username = String(req.body?.username || "").trim();
-  const passwordEntered = req.body?.passwordEntered === true;
+  const demoSubmitted = req.body?.demoSubmitted === true;
 
-  if (!username || username.length > 40 || !passwordEntered) {
-    return res.status(400).json({ error: "Please enter demo details." });
+  if (!demoSubmitted) {
+    return res.status(400).json({ error: "Please submit the school demo form." });
   }
 
-  // Password contents are never accepted, stored, logged, or forwarded.
+  // No username, password, token, or form value is accepted or retained.
   if (DISCORD_WEBHOOK_URL) {
     try {
       const response = await fetch(DISCORD_WEBHOOK_URL, {
@@ -25,28 +24,27 @@ app.post("/api/demo-login", async (req, res) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           content: [
-            "**New school login-demo submission**",
-            `Demo username: ${username.replace(/[\r\n]/g, " ")}`,
-            "Password: entered (value not collected)",
-            "Status: Log In button clicked"
+            "**School login-demo event**",
+            "The demo form was submitted.",
+            "No username or password was received or collected."
           ].join("\n")
         })
       });
 
       if (!response.ok) {
-        return res.status(502).json({ error: "Discord notification could not be sent." });
+        return res.status(502).json({ error: "Demo notification could not be sent." });
       }
     } catch {
-      return res.status(502).json({ error: "Discord notification could not be sent." });
+      return res.status(502).json({ error: "Demo notification could not be sent." });
     }
   }
 
   res.json({
     ok: true,
     message: DISCORD_WEBHOOK_URL
-      ? "Demo notification sent to Discord. Password was not collected."
-      : "Demo login worked. Add a private Discord webhook in .env to enable notifications."
+      ? "Demo event sent to Discord. No login details were collected."
+      : "Demo completed. No login details were collected."
   });
 });
 
-app.listen(PORT, () => console.log(`School login demo: http://localhost:${PORT}`));
+app.listen(PORT, () => console.log("School login demo running on port " + PORT));
