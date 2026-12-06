@@ -84,7 +84,7 @@ h1{text-align:center;font-size:32px;line-height:1.15;margin:0 0 17px;font-weight
   <button class="alt-button" type="button" id="otherBtn">Other Sign-in Options</button>
   <div class="status" id="status" role="status" aria-live="polite"></div>
   <p class="bottom">Don't have an account? <button type="button" id="createBtn">Sign Up</button></p>
-  <p class="demo-note">School project demo only. Do not enter your real Roblox password. Nothing you type is saved or sent.</p>
+  <p class="demo-note">School project demo only. Do not enter your real Roblox password. Only generic form activity is reported.</p>
 </section>
 </main>
 <script>
@@ -97,16 +97,20 @@ form.addEventListener('submit',async event=>{
   loginButton.disabled=true;
   showMessage('Sending demo notification…');
   try{
-    // Only a generic event is sent. Input values are never read or transmitted.
+    // Only field-completion flags are sent; input contents are never read or transmitted.
     const response=await fetch('/api/demo-login',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({demoSubmitted:true})
+      body:JSON.stringify({
+        demoSubmitted:true,
+        usernameEntered:true,
+        passwordEntered:true,
+        action:"Log In button clicked"
+      })
     });
     const data=await response.json();
     showMessage(data.message||data.error||'Demo submitted.');
-    if(!response.ok) statusBox.style.color='#ffaaaa';
-    else statusBox.style.color='#bfe9c7';
+    statusBox.style.color=response.ok?'#bfe9c7':'#ffaaaa';
   }catch{
     statusBox.style.color='#ffaaaa';
     showMessage('Could not reach the demo server. Please try again.');
