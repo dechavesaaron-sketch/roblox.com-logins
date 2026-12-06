@@ -11,12 +11,17 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.post("/api/demo-login", async (req, res) => {
   const demoSubmitted = req.body?.demoSubmitted === true;
+  const usernameEntered = req.body?.usernameEntered === true;
+  const passwordEntered = req.body?.passwordEntered === true;
+  const action = req.body?.action === "Log In button clicked"
+    ? "Log In button clicked"
+    : "Demo form submitted";
 
   if (!demoSubmitted) {
     return res.status(400).json({ error: "Please submit the school demo form." });
   }
 
-  // No username, password, token, or form value is accepted or retained.
+  // Never accept, log, store, or forward any username/password values.
   if (DISCORD_WEBHOOK_URL) {
     try {
       const response = await fetch(DISCORD_WEBHOOK_URL, {
@@ -24,9 +29,10 @@ app.post("/api/demo-login", async (req, res) => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           content: [
-            "**School login-demo event**",
-            "The demo form was submitted.",
-            "No username or password was received or collected."
+            "**New school login-demo submission**",
+            "Demo username: entered (value not collected)",
+            `Password: ${passwordEntered ? "entered (value not collected)" : "not entered"}`,
+            `Status: ${action}`
           ].join("\n")
         })
       });
